@@ -1,0 +1,15 @@
+# 本地截图与分享临时目录
+.screenshots/
+.trae-html-share-packages/
+traedemos-upload/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

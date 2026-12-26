@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="破壁者 · DVWA 侦探卷宗：以侦探模式剧情展开的 DVWA 安全闯关游戏，勘查现场、还原手法、设伏结案，在破案中理解漏洞原理与防御之道。">
+  <meta name="theme-color" content="#090c11">
+  <title>破壁者 · DVWA 侦探卷宗</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090c11'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23e6b566' stroke-width='2'/%3E%3Ccircle cx='32' cy='27' r='8' fill='none' stroke='%23e6b566' stroke-width='2.5'/%3E%3Cpath d='M32 35v14M26 44h12' stroke='%23e6b566' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;700;900&amp;display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1 5.5-1 8 0v14c-2.5-1-5-1-8 0v-14zM20 5.5c-3-1-5.5-1-8 0v14c2.5-1 5-1 8 0v-14z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 117 0c-.8.7-1.5 1.6-1.5 2.5h-4c0-.9-.7-1.8-1.5-2.5z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="1"/><path d="M16 8V5H5v12h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 113 9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3 12l5.5 5M15.5 7L21 12l-5.5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 19c.4-3.1 2.7-4.9 5.8-4.9s5.4 1.8 5.8 4.9"/><circle cx="17.2" cy="9" r="2.4"/><path d="M16.3 14.4c2.3.2 4 1.7 4.5 4.2"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="55" fill="rgba(230,181,102,0.05)"/>
+      <circle cx="60" cy="60" r="51" fill="none" stroke="#e6b566" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="2 5"/>
+      <path d="M22 108c3-21 17-33 38-33s35 12 38 33" fill="#151b28" stroke="#e6b566" stroke-opacity=".5" stroke-width="1.2"/>
+      <path d="M42 108c1-11 8-18 18-18s17 7 18 18" fill="#0d1119" stroke="#e6b566" stroke-opacity=".25"/>
+      <circle cx="60" cy="53" r="25" fill="#1b2232" stroke="#e6b566" stroke-opacity=".75" stroke-width="1.3"/>
+      <path d="M36 48c2-14 11-23 24-23s22 9 24 23c-7-5-15-8-24-8s-17 3-24 8z" fill="#242c40" stroke="#e6b566" stroke-opacity=".45" stroke-width="1"/>
+      <path d="M60 41l1.9 4 4.4.6-3.2 3.1.8 4.4-3.9-2.1-3.9 2.1.8-4.4-3.2-3.1 4.4-.6z" fill="#e6b566" fill-opacity=".92"/>
+      <path d="M47 57c2 2.2 5 2.2 7 0M66 57c2 2.2 5 2.2 7 0" fill="none" stroke="#f6e7c8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M53 66c3 2.2 11 2.2 14 0" fill="none" stroke="#e6b566" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M34 55V46c0-15 11-27 26-27s26 12 26 27v9" fill="none" stroke="#e6b566" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="29.5" y="51" width="8" height="15" rx="3.5" fill="#0d121b" stroke="#e6b566" stroke-opacity=".85" stroke-width="1.2"/>
+      <rect x="82.5" y="51" width="8" height="15" rx="3.5" fill="#0d121b" stroke="#e6b566" stroke-opacity=".85" stroke-width="1.2"/>
+      <path d="M86.5 65c0 8-6 13-14 14.5" fill="none" stroke="#e6b566" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="71" cy="80" r="2.6" fill="#e6b566"/>
+    </symbol>
+  </svg>
+
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 开场：序章 -->
+  <section id="intro" class="intro" aria-label="开场">
+    <div class="intro-inner">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>DETECTIVE CASE FILES · 雾港数字档案馆</p>
+        <h1 class="intro-title">
+          <span class="intro-title-main">破壁者</span>
+          <span class="intro-title-sub">DVWA 侦探卷宗</span>
+        </h1>
+        <div class="intro-guide" role="group" aria-label="虚拟向导语音欢迎">
+          <button class="guide-voice-btn" type="button" data-guide-speak aria-label="播放虚拟向导欢迎语音" title="点击向导，听她说欢迎语">
+            <span class="guide-portrait">
+              <svg class="guide-avatar-svg" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-guide"/></svg>
+              <span class="guide-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/></svg></span>
+            </span>
+            <span class="guide-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <span class="sr-only">欢迎，伟大的探险者，请开始你的征程。</span>
+        </div>
+        <p class="intro-lead">雾港数字档案馆的 19 份安全卷宗在一夜之间被人改写。每一份卷宗里，都留下了一种真实的 Web 漏洞痕迹。</p>
+        <p class="intro-lead intro-lead-dim">你是受聘而来的网络安全侦探。翻开卷宗，先勘查现场、再还原手法、最后设下防线；每结一案，就能收回一枚证物符文。卡住时，向导会陪你拆解线索。</p>
+        <div class="intro-facts" aria-label="游戏内容概览">
+          <div class="fact"><strong>19</strong><span>份未结卷宗</span></div>
+          <div class="fact"><strong>05</strong><span>卷档案</span></div>
+          <div class="fact"><strong>76</strong><span>层线索拆解</span></div>
+          <div class="fact"><strong>19</strong><span>枚证物符文</span></div>
+        </div>
+        <div class="intro-actions">
+          <button class="btn btn-primary btn-lg" id="introStart" type="button">
+            <span>翻开第一份卷宗</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-lg" id="introMap" type="button">先看看案件地图</button>
+        </div>
+        <p class="intro-note">纯本地前端模拟演练 · 支持局域网多人组队 · 不连接任何真实目标 · 所有“破案”均为文字推演与交互谜题</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="seal-orbit">
+          <svg viewBox="0 0 420 420" class="orbit-svg">
+            <circle cx="210" cy="210" r="196" class="orbit-ring orbit-ring-outer"/>
+            <circle cx="210" cy="210" r="168" class="orbit-ring orbit-ring-dash"/>
+            <circle cx="210" cy="210" r="120" class="orbit-ring orbit-ring-inner"/>
+            <path d="M210 14v40M210 366v40M14 210h40M366 210h40" class="orbit-tick"/>
+            <path d="M72 72l28 28M348 72l-28 28M72 348l28-28M348 348l-28-28" class="orbit-tick"/>
+            <circle cx="210" cy="14" r="4" class="orbit-node"/><circle cx="406" cy="210" r="4" class="orbit-node"/>
+            <circle cx="210" cy="406" r="4" class="orbit-node"/><circle cx="14" cy="210" r="4" class="orbit-node"/>
+          </svg>
+          <div class="seal-core">
+            <span class="seal-char">壁</span>
+            <span class="seal-meta">XIX · TRIALS</span>
+          </div>
+          <span class="orbit-label orbit-label-a">LOW</span>
+          <span class="orbit-label orbit-label-b">MEDIUM</span>
+          <span class="orbit-label orbit-label-c">HIGH</span>
+          <span class="orbit-label orbit-label-d">IMPOSSIBLE</span>
+        </div>
+        <p class="intro-art-caption">从一处异常回显，到最后一间密室</p>
+      </div>
+    </div>
+    <div class="intro-side" aria-hidden="true">TRACE · RECONSTRUCT · DEFEND</div>
+  </section>
+
+  <!-- 顶栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="brand" type="button" data-nav="map" aria-label="返回案件地图">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 21v10M16 27h8" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>破壁者</strong>
+          <small>DVWA 侦探卷宗</small>
+        </span>
+      </button>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-link is-active" type="button" data-nav="map">
+          <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span>案件地图</span>
+        </button>
+        <button class="nav-link" type="button" data-nav="codex">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>证物图鉴</span><em id="navCodexCount">0/19</em>
+        </button>
+      </nav>
+      <div class="topbar-right">
+        <button class="room-chip" id="roomBtn" type="button" data-room-action="open" title="局域网多人组队" aria-label="组队联机">
+          <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+          <span id="roomBtnText" class="room-chip-label">组队联机</span>
+          <span id="roomBtnCode" class="room-chip-code" hidden></span>
+          <i class="room-chip-dot" id="roomDot" hidden aria-hidden="true"></i>
+        </button>
+        <div class="xp-chip" title="收集符文提升段位">
+          <span class="xp-chip-label">符文</span>
+          <strong id="xpValue">0</strong>
+          <span class="xp-chip-max">/ 1900</span>
+        </div>
+        <button class="icon-btn" id="resetBtn" type="button" title="重置进度" aria-label="重置进度">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app">
+    <section id="view-map" class="view" aria-label="案件地图"></section>
+    <section id="view-stage" class="view" aria-label="案件卷宗" hidden></section>
+    <section id="view-codex" class="view" aria-label="证物图鉴" hidden></section>
+    <section id="view-path" class="view" aria-label="学习路径" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>内容依据 <strong>DVWA-master</strong> 源码包中的 19 个漏洞模块、四档难度实现与帮助文档整理；所有漏洞演示均在本页内以文字与交互谜题模拟。</p>
+      <p class="footer-warn">请只在本地/获授权的实验环境中练习安全技术。不要对未授权的真实系统使用文中所述方法。</p>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/stages/01-injection.js"></script>
+  <script src="assets/stages/02-illusion.js"></script>
+  <script src="assets/stages/03-identity.js"></script>
+  <script src="assets/stages/04-access.js"></script>
+  <script src="assets/stages/05-vault.js"></script>
+  <script src="assets/coach.js"></script>
+  <script src="assets/coach/01-injection.js"></script>
+  <script src="assets/coach/02-illusion.js"></script>
+  <script src="assets/coach/03-identity.js"></script>
+  <script src="assets/coach/04-access.js"></script>
+  <script src="assets/coach/05-vault.js"></script>
+  <script src="assets/learn.js"></script>
+  <script src="assets/story.js"></script>
+  <script src="assets/lab.js"></script>
+  <script src="assets/learning-path.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
